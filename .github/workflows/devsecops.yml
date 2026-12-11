@@ -23,20 +23,20 @@ jobs:
 
       - name: Gate 2 - Static Security Analysis (Semgrep OWASP)
         run: |
-          pip install semgrep
-          semgrep scan --config p/security-audit --config p/owasp-top-ten --error
+          python3 -m pip install --user semgrep
+          python3 -m semgrep scan --config p/security-audit --config p/owasp-top-ten --error app/
 
       - name: Gate 3 - Dependency Vulnerability Audit (pip-audit)
         run: |
-          pip install pip-audit
-          pip-audit -r app/requirements.txt
+          python3 -m pip install --user pip-audit
+          python3 -m pip_audit -r app/requirements.txt
 
       - name: Gate 4 - Unit Tests (Pytest)
         env:
           PYTHONPATH: app
         run: |
-          pip install -r app/requirements.txt
-          pytest app/
+          python3 -m pip install --user -r app/requirements.txt
+          python3 -m pytest app/
 
   build-container-and-scan:
     name: Container CVE Scan & Push
