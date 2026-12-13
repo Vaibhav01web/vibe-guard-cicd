@@ -1,5 +1,11 @@
 FROM python:3.12-slim
 
+# Patch base OS vulnerabilities flagged by Trivy (glibc, openssl, zstd)
+RUN apt-get update && \
+    apt-get upgrade -y && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
+
 # Create restricted non-root user
 RUN useradd -m -u 1000 appuser
 
