@@ -16,6 +16,9 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Configure Local Bin Path
+        run: echo "$HOME/.local/bin" >> $GITHUB_PATH
+
       - name: Gate 1 - Secret Detection (Gitleaks)
         uses: gitleaks/gitleaks-action@v2
         env:
@@ -24,12 +27,12 @@ jobs:
       - name: Gate 2 - Static Security Analysis (Semgrep OWASP)
         run: |
           python3 -m pip install --user semgrep
-          python3 -m semgrep scan --config p/security-audit --config p/owasp-top-ten --error app/
+          semgrep scan --config p/security-audit --config p/owasp-top-ten --error app/
 
       - name: Gate 3 - Dependency Vulnerability Audit (pip-audit)
         run: |
           python3 -m pip install --user pip-audit
-          python3 -m pip_audit -r app/requirements.txt
+          pip-audit -r app/requirements.txt
 
       - name: Gate 4 - Unit Tests (Pytest)
         env:
