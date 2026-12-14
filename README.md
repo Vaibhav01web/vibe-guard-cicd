@@ -1,4 +1,4 @@
-# 🛡️ Vibe-Guard CI/CD — Automated DevSecOps & Self-Healing Deployment Pipeline
+#  Vibe-Guard CI/CD — Automated DevSecOps & Self-Healing Deployment Pipeline
 
 [![DevSecOps Self-Healing Pipeline](https://github.com/Vaibhav01web/vibe-guard-cicd/actions/workflows/devsecops.yml/badge.svg)](https://github.com/Vaibhav01web/vibe-guard-cicd/actions/workflows/devsecops.yml)
 ![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python&logoColor=white)
@@ -12,7 +12,7 @@ Every `push` or `pull_request` to `main` is automatically audited across **5 pre
 
 ---
 
-## 🏗️ System Architecture
+##  System Architecture
 
 ```text
   Developer Push / PR (main)
@@ -40,14 +40,14 @@ Every `push` or `pull_request` to `main` is automatically audited across **5 pre
 │  1. Snapshot running container as :stable-backup          │
 │  2. Swap in new container image                           │
 │  3. Poll /health endpoint (5 retries × 3s interval)       │
-│     ├─ HTTP 200 ──► ✅ Mark healthy & notify Discord      │
-│     └─ Failure  ──► 🚨 Auto-rollback to :stable-backup    │
+│     ├─ HTTP 200 ──► Mark healthy & notify Discord      │
+│     └─ Failure  ──► Auto-rollback to :stable-backup    │
 └───────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## 🔒 Automated Security Benchmarks (The 5 Gates)
+##  Automated Security Benchmarks (The 5 Gates)
 
 | Gate | Tool | Security Layer | What It Blocks |
 | :--- | :--- | :--- | :--- |
@@ -63,7 +63,7 @@ Every `push` or `pull_request` to `main` is automatically audited across **5 pre
 
 ---
 
-## 📁 Project Structure
+##  Project Structure
 
 ```text
 vibe-guard-cicd/
@@ -82,7 +82,7 @@ vibe-guard-cicd/
 
 ---
 
-## 🚀 Getting Started & Local Verification
+##  Getting Started & Local Verification
 
 ### 1. Clone the Repository
 ```bash
@@ -114,7 +114,7 @@ docker rm temp-broken
 
 ---
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 * **Application:** Python 3.12, FastAPI, Uvicorn, Pytest, HTTPX
 * **CI/CD & Registry:** GitHub Actions, Docker, GitHub Container Registry (GHCR)
@@ -123,7 +123,7 @@ docker rm temp-broken
 
 ---
 
-## 👤 Author
+##  Author
 
 **Vaibhav Kumar Singh**  
 * GitHub: [@Vaibhav01web](https://github.com/Vaibhav01web)
