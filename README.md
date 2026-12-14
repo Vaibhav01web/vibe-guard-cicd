@@ -27,12 +27,12 @@ Every `push` or `pull_request` to `main` is automatically audited across **5 pre
 └─────────────────────────────┬─────────────────────────────┘
                               │ (Blocks build if any gate fails)
                               ▼
-┌───────────────────────────────────────────────────────────┐
-│            JOB 2: Hardened Build, Scan & Push             │
-│  • Build non-root Debian-patched Docker image             │
-│  [5] Trivy      ──► OS & library CRITICAL/HIGH CVE scan   │
-│  • Push verified image to ghcr.io/vaibhav01web/vibe-guard-cicd
-└─────────────────────────────┬─────────────────────────────┘
+┌────────────────────────────────────────────────────────────────┐
+│            JOB 2: Hardened Build, Scan & Push                  │
+│  • Build non-root Debian-patched Docker image                  │
+│  [5] Trivy      ──► OS & library CRITICAL/HIGH CVE scan        │
+│  • Push verified image to ghcr.io/vaibhav01web/vibe-guard-cicd │
+└─────────────────────────────┬──────────────────────────────────┘
                               │
                               ▼
 ┌───────────────────────────────────────────────────────────┐
@@ -40,8 +40,8 @@ Every `push` or `pull_request` to `main` is automatically audited across **5 pre
 │  1. Snapshot running container as :stable-backup          │
 │  2. Swap in new container image                           │
 │  3. Poll /health endpoint (5 retries × 3s interval)       │
-│     ├─ HTTP 200 ──► Mark healthy & notify Discord      │
-│     └─ Failure  ──► Auto-rollback to :stable-backup    │
+│     ├─ HTTP 200 ──► Mark healthy & notify Discord         │
+│     └─ Failure  ──► Auto-rollback to :stable-backup       │
 └───────────────────────────────────────────────────────────┘
 ```
 
