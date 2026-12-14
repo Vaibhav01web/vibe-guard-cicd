@@ -1,4 +1,4 @@
-#  Vibe-Guard CI/CD — Automated DevSecOps & Self-Healing Deployment Pipeline
+#  Vibe-Guard CI/CD - Automated DevSecOps & Self-Healing Deployment Pipeline
 
 [![DevSecOps Self-Healing Pipeline](https://github.com/Vaibhav01web/vibe-guard-cicd/actions/workflows/devsecops.yml/badge.svg)](https://github.com/Vaibhav01web/vibe-guard-cicd/actions/workflows/devsecops.yml)
 ![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python&logoColor=white)
@@ -6,7 +6,7 @@
 ![Docker](https://img.shields.io/badge/Docker-Hardened%20Non--Root-2496ED?logo=docker&logoColor=white)
 ![Security](https://img.shields.io/badge/DevSecOps-Gitleaks%20%7C%20Semgrep%20%7C%20Trivy-red)
 
-**Vibe-Guard CI/CD** is an automated **DevSecOps and self-healing deployment pipeline** built to protect applications—especially fast-prototyped or AI-generated ("vibe-coded") apps—from shipping with leaked secrets, OWASP Top 10 vulnerabilities, compromised dependencies, or runtime crashes.
+**Vibe-Guard CI/CD** is an automated **DevSecOps and self-healing deployment pipeline** built to protect applications-especially fast-prototyped or AI-generated ("vibe-coded") apps—from shipping with leaked secrets, OWASP Top 10 vulnerabilities, compromised dependencies, or runtime crashes.
 
 Every `push` or `pull_request` to `main` is automatically audited across **5 pre-deployment security and quality gates** before a hardened container image is published to GitHub Container Registry (`ghcr.io`), followed by a **zero-downtime health-verified rollout** with automatic rollback and Discord alerting.
 
